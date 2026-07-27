@@ -1,0 +1,1174 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TravelX Navbar</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+
+
+
+/* Navbar */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 40px;
+    background:rgba(255,255,255,0.1);
+   background-color: #00c9a7;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+/* Logo */
+.logo{
+    font-size:24px;
+    font-weight:bold;
+    color:#00f2c3;
+}
+
+/* Menu */
+.nav-links{
+    display:flex;
+    list-style:none;
+    gap:30px;
+}
+
+.nav-links li a{
+    text-decoration:none;
+    color:white;
+    font-size:16px;
+    position:relative;
+    transition:0.3s;
+}
+
+/* Hover underline animation */
+.nav-links li a::after{
+    content:"";
+    position:absolute;
+    width:0%;
+    height:2px;
+    background:#00f2c3;
+    left:0;
+    bottom:-5px;
+    transition:0.3s;
+}
+
+.nav-links li a:hover::after{
+    width:100%;
+}
+
+.nav-links li a:hover{
+    color:#00f2c3;
+}
+
+/* Button */
+.btn{
+    background:#00f2c3;
+    color:#000;
+    padding:8px 18px;
+    border-radius:20px;
+    text-decoration:none;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#00c9a7;
+    transform:scale(1.05);
+}
+
+/* Mobile menu icon */
+.menu-toggle{
+    display:none;
+    font-size:24px;
+    color:white;
+    cursor:pointer;
+}
+
+/* Responsive */
+@media(max-width:768px){
+    .nav-links{
+        position:absolute;
+        top:70px;
+        right:0;
+        background:#111;
+        width:100%;
+        flex-direction:column;
+        align-items:center;
+        display:none;
+        padding:20px 0;
+    }
+
+    .nav-links.active{
+        display:flex;
+    }
+
+    .menu-toggle{
+        display:block;
+    }
+}
+</style>
+</head>
+<script>
+
+function calculateTotal(){
+
+let destination =
+document.getElementById("destination");
+
+let travellers =
+document.getElementById("travellers").value;
+
+let price =
+destination.options[destination.selectedIndex]
+.getAttribute("data-price");
+
+if(price && travellers){
+
+let total = price * travellers;
+
+document.getElementById("total").value =
+"₹" + total;
+
+}
+
+}
+
+</script>
+<body>
+
+<nav class="navbar">
+    <div class="logo">TravelX</div>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="destination.html">Destinations</a></li>
+        <li><a href="package.html">Packages</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="#" class="btn">Book</a></li>
+    </ul>
+
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+</nav>
+
+<script>
+function toggleMenu(){
+    document.getElementById("navLinks").classList.toggle("active");
+}
+</script>
+
+<section class="hero">
+
+  <!-- Slide 1 -->
+  <div class="slide active">
+    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e">
+    <div class="content">
+      <h1><center>Explore The World 🌍</center></h1>
+      <p>Discover amazing places with us</p>
+      <a href="#" class="btn">Start Journey</a>
+    </div>
+  </div>
+
+  <!-- Slide 2 -->
+  <div class="slide">
+    <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470">
+    <div class="content">
+      <h1>Adventure Awaits 🏔️</h1>
+      <p>Experience nature like never before</p>
+      <a href="#" class="btn">Book Now</a>
+    </div>
+  </div>
+
+  <!-- Slide 3 -->
+  <div class="slide">
+    <img src="https://images.unsplash.com/photo-1493558103817-58b2924bce98">
+    <div class="content">
+      <h1>Luxury Travel ✈️</h1>
+      <p>Enjoy comfort and premium services</p>
+      <a href="#" class="btn">Explore</a>
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <div class="prev" onclick="moveSlide(-1)">❮</div>
+  <div class="next" onclick="moveSlide(1)">❯</div>
+
+</section>
+
+<style>
+.hero {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Slides */
+.slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: 1s ease;
+}
+
+.slide.active {
+  opacity: 1;
+}
+
+/* Image */
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1);
+  transition: 5s;
+}
+
+.slide.active img {
+  transform: scale(1.1);
+}
+
+/* Overlay */
+.slide::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+}
+
+/* Content */
+.content {
+  position: absolute;
+  top: 50%;
+  left: 10%;
+  transform: translateY(-50%);
+  color: white;
+  max-width: 500px;
+  animation: slideUp 1.5s ease;
+}
+
+.content h1 {
+  font-size: 50px;
+  margin-bottom: 15px;
+}
+
+.content p {
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+/* Button */
+.btn {
+  padding: 12px 25px;
+  background: linear-gradient(45deg, #00d4ff, #00ff94);
+  color: black;
+  text-decoration: none;
+  border-radius: 25px;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  transform: scale(1.1);
+}
+
+/* Animation */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-50%);
+  }
+}
+
+/* Controls */
+.prev, .next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 30px;
+  color: white;
+  padding: 10px;
+  cursor: pointer;
+  background: rgba(0,0,0,0.5);
+  border-radius: 50%;
+}
+
+.prev { left: 20px; }
+.next { right: 20px; }
+
+/* Responsive */
+@media(max-width:768px) {
+  .content h1 { font-size: 30px; }
+  .content p { font-size: 16px; }
+}
+</style>
+
+<script>
+let index = 0;
+let slides = document.querySelectorAll(".slide");
+
+// Auto Slide
+function showSlide() {
+  slides.forEach((slide, i) => {
+    slide.classList.remove("active");
+  });
+  index++;
+  if (index > slides.length) index = 1;
+  slides[index - 1].classList.add("active");
+}
+setInterval(showSlide, 4000);
+
+// Manual
+function moveSlide(n) {
+  index += n - 1;
+  if (index < 0) index = slides.length - 1;
+  if (index >= slides.length) index = 0;
+
+  slides.forEach(s => s.classList.remove("active"));
+  slides[index].classList.add("active");
+}
+</script><section>
+  <h2><center>About Us</center></h2>
+  <p><center>We provide best travel experience 🌍</center></p>
+</section>
+
+<!-- PLACES -->
+<section>
+<!-- TOP PLACES -->
+<section class="places">
+  <h2>Top Places to Visit ✈️</h2>
+
+  <div class="place-container">
+
+    <div class="place-card" onclick="showPlace('taj')">
+      <img src="https://images.unsplash.com/photo-1564507592333-c60657eea523">
+      <h3>Taj Mahal</h3>
+    </div>
+
+    <div class="place-card" onclick="showPlace('paris')">
+      <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34">
+      <h3>Eiffel Tower</h3>
+    </div>
+
+    <div class="place-card" onclick="showPlace('goa')">
+      <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2">
+      <h3>Goa Beach</h3>
+    </div>
+
+    <div class="place-card" onclick="showPlace('dubai')">
+      <img src="https://images.unsplash.com/photo-1508057198894-247b23fe5ade">
+      <h3>Burj Khalifa</h3>
+    </div>
+
+    <div class="place-card" onclick="showPlace('kerala')">
+      <img src="https://images.unsplash.com/photo-1593693411515-c20261bcad6e">
+      <h3>Kerala Backwaters</h3>
+    </div>
+
+    <div class="place-card" onclick="showPlace('china')">
+      <img src="https://images.unsplash.com/photo-1508804185872-d7badad00f7d">
+      <h3>Great Wall</h3>
+    </div>
+
+  </div>
+
+  <!-- DETAIL BOX -->
+  <div id="placeDetails" class="place-details">
+    <span onclick="closePlace()">✖</span>
+    <img id="pImg">
+    <h2 id="pTitle"></h2>
+    <p id="pDesc"></p>
+  </div>
+
+</section>
+
+<style>
+.places {
+  padding: 80px 40px;
+  text-align: center;
+  background: #f5f7fa;
+}
+
+.places h2 {
+  font-size: 40px;
+  margin-bottom: 40px;
+  background: linear-gradient(45deg,#00d4ff,#00ff94);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* GRID */
+.place-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+  gap: 25px;
+}
+
+/* CARD */
+.place-card {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: 0.4s;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.place-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  transition: 0.5s;
+}
+
+.place-card:hover img {
+  transform: scale(1.1);
+}
+
+.place-card h3 {
+  padding: 15px;
+}
+
+/* DETAIL BOX */
+.place-details {
+  margin-top: 40px;
+  display: none;
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  animation: fadeUp 0.5s ease;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.place-details img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.place-details span {
+  float: right;
+  cursor: pointer;
+  font-size: 22px;
+}
+
+@keyframes fadeUp {
+  from {opacity:0; transform:translateY(50px);}
+  to {opacity:1; transform:translateY(0);}
+}
+</style>
+
+<script>
+function showPlace(p) {
+  let title="", desc="", img="";
+
+  if(p=="taj"){
+    title="Taj Mahal 🏛️";
+    desc="Located in Agra, one of the 7 wonders of the world.";
+    img="https://images.unsplash.com/photo-1564507592333-c60657eea523";
+  }
+
+  if(p=="paris"){
+    title="Eiffel Tower 🗼";
+    desc="Iconic landmark of Paris.";
+    img="https://images.unsplash.com/photo-1502602898657-3e91760cbb34";
+  }
+
+  if(p=="goa"){
+    title="Goa Beach 🏖️";
+    desc="Famous for beaches and nightlife.";
+    img="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2";;
+  }
+
+  if(p=="dubai"){
+    title="Burj Khalifa 🏙️";
+    desc="World's tallest building in Dubai.";
+    img="https://images.unsplash.com/photo-1508057198894-247b23fe5ade";
+  }
+
+  if(p=="kerala"){
+    title="Kerala Backwaters 🌴";
+    desc="Beautiful houseboats and nature.";
+    img="https://images.unsplash.com/photo-1593693411515-c20261bcad6e";
+  }
+
+  if(p=="china"){
+    title="Great Wall of China 🏯";
+    desc="Historic wonder and tourist attraction.";
+    img="https://images.unsplash.com/photo-1508804185872-d7badad00f7d";
+  }
+
+  document.getElementById("pTitle").innerText = title;
+  document.getElementById("pDesc").innerText = desc;
+  document.getElementById("pImg").src = img;
+
+  document.getElementById("placeDetails").style.display = "block";
+  document.getElementById("placeDetails").scrollIntoView({behavior:"smooth"});
+}
+
+function closePlace(){
+  document.getElementById("placeDetails").style.display="none";
+}
+</script>
+<!-- PACKAGES -->
+<!-- PACKAGES -->
+<section class="packages">
+  <h2><center>Popular Packages 💰</center></h2>
+
+  <div class="package-container">
+
+    <div class="package">
+      <h3>Goa Trip 🏖️</h3>
+      <p>3 Days / 2 Nights</p>
+      <h4>₹9,999</h4>
+      <button>Book Now</button>
+    </div>
+
+    <div class="package">
+      <h3>Manali Trip 🏔️</h3>
+      <p>5 Days / 4 Nights</p>
+      <h4>₹12,999</h4>
+      <button>Book Now</button>
+    </div>
+
+    <div class="package">
+      <h3>Dubai Tour 🌆</h3>
+      <p>4 Days / 3 Nights</p>
+      <h4>₹29,999</h4>
+      <button>Book Now</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="why">
+  <h2>Why Choose Us ⭐</h2>
+
+  <div class="why-box">
+    <div class="why-card">✈️ Best Experience</div>
+    <div class="why-card">💰 Affordable Price</div>
+    <div class="why-card">🛡️ Safe Travel</div>
+    <div class="why-card">📞 24/7 Support</div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <h2><center>Customer Reviews ⭐</center></h2>
+
+  <div class="review-container">
+    <div class="review">
+      <p>"Amazing trip, loved it 😍"</p>
+      <h4>- Rahul ⭐⭐⭐⭐⭐</h4>
+    </div>
+
+    <div class="review">
+      <p>"Best service and support 👍"</p>
+      <h4>- Priya ⭐⭐⭐⭐⭐</h4>
+    </div>
+
+    <div class="review">
+      <p>"Affordable and safe travel ❤️"</p>
+      <h4>- Aman ⭐⭐⭐⭐⭐</h4>
+    </div>
+  </div>
+</section>
+
+
+<style>
+
+/* COMMON */
+h2 {
+  font-size: 40px;
+  margin-bottom: 30px;
+  background: linear-gradient(45deg,#00d4ff,#00ff94);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* PACKAGES */
+.packages {
+  padding: 80px 40px;
+  background: #f5f7fa;
+}
+
+.package-container {
+  display: flex;
+  gap: 25px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.package {
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  width: 260px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  transition: 0.4s;
+}
+
+.package:hover {
+  transform: translateY(-10px) scale(1.05);
+}
+
+.package h4 {
+  color: #00d4ff;
+}
+
+.package button {
+  margin-top: 10px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 25px;
+  background: linear-gradient(45deg,#00d4ff,#00ff94);
+  cursor: pointer;
+}
+
+/* WHY */
+.why {
+  padding: 80px;
+  text-align: center;
+}
+
+.why-box {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.why-card {
+  padding: 20px;
+  border-radius: 15px;
+  background: white;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+
+.why-card:hover {
+  transform: scale(1.1);
+}
+
+/* TESTIMONIAL */
+.testimonials {
+  padding: 80px;
+  background: #eef3f7;
+}
+
+.review-container {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.review {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  width: 250px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+
+.review:hover {
+  transform: scale(1.05);
+}
+/* BOOKING */
+.booking-box {
+  max-width:400px;
+  margin:50px auto;
+  background:white;
+  padding:20px;
+  border-radius:15px;
+}
+
+input, select {
+  width:90%;
+  padding:10px;
+  margin:10px;
+}
+
+button {
+  padding:10px 20px;
+  margin:10px;
+  cursor:pointer;
+}
+
+/* PAYMENT */
+.payment {
+  display:none;
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background:rgba(0,0,0,0.7);
+}
+
+.payment-box {
+  background:white;
+  padding:20px;
+  width:300px;
+  margin:10% auto;
+  border-radius:15px;
+}
+
+/* POPUP */
+.popup {
+  display:none;
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background:rgba(0,0,0,0.7);
+}
+
+.popup-box {
+  background:white;
+  padding:20px;
+  width:300px;
+  margin:15% auto;
+  border-radius:15px;
+}
+</style>
+
+
+<style>
+
+
+/* BOOKING BOX */
+.booking-box {
+  max-width:400px;
+  margin:50px auto;
+  background:rgba(255,255,255,0.9);
+  padding:25px;
+  border-radius:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+input, select {
+  width:90%;
+  padding:10px;
+  margin:8px;
+  border-radius:10px;
+  border:1px solid #ccc;
+}
+
+/* TRAVELERS */
+#travellers input {
+  display:block;
+  width:85%;
+  margin:auto;
+}
+
+.add-btn {
+  background:#00d4ff;
+  border:none;
+  padding:8px 15px;
+  border-radius:20px;
+  cursor:pointer;
+}
+
+.remove-btn {
+  background:red;
+  color:white;
+  border:none;
+  padding:5px 10px;
+  border-radius:10px;
+  cursor:pointer;
+  margin-left:5px;
+}
+
+/* BUTTON */
+button {
+  padding:10px 20px;
+  margin:10px;
+  border:none;
+  border-radius:20px;
+  cursor:pointer;
+  background:linear-gradient(45deg,#00d4ff,#00ff94);
+}
+
+/* PAYMENT */
+.payment {
+  display:none;
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background:rgba(0,0,0,0.7);
+}
+
+.payment-box {
+  background:white;
+  padding:20px;
+  width:320px;
+  margin:10% auto;
+  border-radius:15px;
+}
+
+/* POPUP */
+.popup {
+  display:none;
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background:rgba(0,0,0,0.7);
+}
+
+.popup-box {
+  background:white;
+  padding:20px;
+  width:300px;
+  margin:15% auto;
+  border-radius:15px;
+}
+</style>
+
+
+<h2><center>Book Your Trip 💳</center></h2>
+
+<form method="POST" class="booking-box">
+
+<input type="text"
+name="name"
+placeholder="Your Name"
+required>
+
+<input type="text"
+name="mobile"
+placeholder="Mobile Number"
+required>
+
+<input type="email"
+name="email"
+placeholder="Email"
+required>
+
+<select name="destination" id="destination" onchange="calculateTotal()" required>
+
+<option value="">Select Destination</option>
+
+<option value="Goa" data-price="9999">
+Goa - ₹9999
+</option>
+
+<option value="Manali" data-price="12999">
+Manali - ₹12999
+</option>
+
+<option value="Dubai" data-price="29999">
+Dubai - ₹29999
+</option>
+
+</select>
+
+<input type="number"
+name="travellers"
+id="travellers"
+placeholder="No. of Travellers"
+min="1"
+onkeyup="calculateTotal()"
+required>
+
+<input type="date"
+name="travel_date"
+required>
+
+<input type="text"
+name="total_amount"
+id="total"
+placeholder="Total Amount"
+readonly>
+
+<button type="submit" name="book_trip">
+Confirm Booking
+</button>
+
+</form>
+
+<!-- PAYMENT -->
+<div id="paymentSection" class="payment">
+  <div class="payment-box">
+    <h2>💳 Payment</h2>
+    <p id="payDetails"></p>
+
+    <input type="text" placeholder="Card Number">
+    <input type="text" placeholder="Card Holder">
+    <input type="month">
+    <input type="password" placeholder="CVV">
+
+    <button onclick="makePayment()">Pay Now</button>
+  </div>
+</div>
+
+<!-- POPUP -->
+<div id="popup" class="popup">
+  <div class="popup-box">
+    <h2>🎉 Booking Confirmed</h2>
+    <p id="result"></p>
+    <button onclick="closePopup()">OK</button>
+  </div>
+</div>
+
+<script>
+let peopleCount = 1;
+let bookingData = {};
+
+// ADD TRAVELLER
+function addTraveller(){
+  let div = document.getElementById("travellers");
+
+  let wrapper = document.createElement("div");
+
+  wrapper.innerHTML = `
+    <input type="text" placeholder="Traveller Name">
+    <button type="button" class="remove-btn" onclick="this.parentElement.remove()">X</button>
+  `;
+
+  div.appendChild(wrapper);
+}
+
+// PEOPLE COUNT
+function changePeople(n){
+  peopleCount += n;
+  if(peopleCount < 1) peopleCount = 1;
+  document.getElementById("count").innerText = peopleCount;
+}
+
+// BOOK
+function handleBooking(e){
+  e.preventDefault();
+
+  let mainName = document.getElementById("mainName").value.trim();
+  let dest = document.getElementById("destination").value;
+  let date = document.getElementById("date").value;
+
+  let travellers = document.querySelectorAll("#travellers input");
+  let names = [];
+
+  travellers.forEach(t=>{
+    if(t.value.trim() !== "") names.push(t.value);
+  });
+
+  if(mainName=="" || dest=="" || date=="" || names.length==0){
+    alert("Fill all fields ❌");
+    return;
+  }
+
+  bookingData = {mainName, dest, date, peopleCount, names};
+
+  document.getElementById("payDetails").innerHTML =
+    "Trip: " + dest + "<br>People: " + peopleCount;
+
+  document.getElementById("paymentSection").style.display="block";
+}
+
+// PAYMENT
+function makePayment(){
+  let bookingID = "TRAVEL" + Math.floor(Math.random()*100000);
+
+  document.getElementById("paymentSection").style.display="none";
+  document.getElementById("popup").style.display="block";
+
+  document.getElementById("result").innerHTML =
+    "🧾 Booking ID: <b>"+bookingID+"</b><br><br>"+
+    "👤 Main: "+bookingData.mainName+"<br>"+
+    "👥 Travellers: "+bookingData.names.join(", ")+"<br>"+
+    "📍 "+bookingData.dest+"<br>"+
+    "📅 "+bookingData.date+"<br>"+
+    "👥 Total: "+bookingData.peopleCount;
+}
+
+// CLOSE
+function closePopup(){
+  document.getElementById("popup").style.display="none";
+}
+</script>
+<!-- FOOTER -->
+<footer class="footer">
+
+  
+  <div class="footer-container">
+
+    <!-- ABOUT -->
+    <div class="footer-box">
+      <h3>TravelX</h3>
+      <p>Explore the world 🌍 with us. Best travel packages and experience.</p>
+    </div>
+
+    <!-- LINKS -->
+    <div class="footer-box">
+      <h3>Quick Links</h3>
+      <a href="#">Home</a>
+      <a href="#">Destinations</a>
+      <a href="#">Packages</a>
+      <a href="#">Contact</a>
+    </div>
+
+    <!-- MAP -->
+    <div class="footer-box">
+      <h3>Our Location 📍</h3>
+      <iframe 
+        src="https://maps.google.com/maps?q=delhi&t=&z=13&ie=UTF8&iwloc=&output=embed"
+        width="100%" height="150" style="border:0; border-radius:10px;">
+      </iframe>
+    </div>
+
+    <!-- SUBSCRIBE -->
+    <div class="footer-box">
+      <h3>Subscribe</h3>
+      <input type="email" placeholder="Enter Email">
+      <button>Subscribe</button>
+    </div>
+
+  </div>
+
+  <!-- SOCIAL -->
+  <div class="social">
+    <span>🌐</span>
+    <span>📘</span>
+    <span>📸</span>
+    <span>🐦</span>
+  </div>
+
+  <p class="copy">© 2026 TravelX | All Rights Reserved</p>
+
+</footer>
+
+<style>
+.footer {
+  position: relative;
+  background: #0a2540;
+  color: white;
+  padding: 100px 20px 20px;
+}
+
+/* WAVES */
+.waves {
+  position: absolute;
+  top: -70px;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  overflow: hidden;
+}
+
+.wave {
+  position: absolute;
+  width: 200%;
+  height: 100px;
+  background: url('https://i.ibb.co/wQZVxxk/wave.png');
+  background-size: 1000px 100px;
+}
+
+#wave1 {
+  opacity: 1;
+  bottom: 0;
+  animation: wave 4s linear infinite;
+}
+#wave2 {
+  opacity: 0.5;
+  bottom: 10px;
+  animation: wave 6s linear infinite reverse;
+}
+#wave3 {
+  opacity: 0.3;
+  bottom: 15px;
+  animation: wave 8s linear infinite;
+}
+#wave4 {
+  opacity: 0.7;
+  bottom: 20px;
+  animation: wave 10s linear infinite reverse;
+}
+
+@keyframes wave {
+  0% {background-position-x: 0;}
+  100% {background-position-x: 1000px;}
+}
+
+/* GRID */
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* BOX */
+.footer-box h3 {
+  margin-bottom: 15px;
+  color: #00ffcc;
+}
+
+.footer-box a {
+  display: block;
+  color: #ccc;
+  text-decoration: none;
+  margin: 6px 0;
+}
+
+.footer-box a:hover {
+  color: #00ffcc;
+}
+
+/* INPUT */
+.footer-box input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 20px;
+  border: none;
+  margin-top: 10px;
+}
+
+.footer-box button {
+  margin-top: 10px;
+  padding: 8px 15px;
+  border: none;
+  border-radius: 20px;
+  background: linear-gradient(45deg,#00d4ff,#00ff94);
+}
+
+/* SOCIAL */
+.social {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.social span {
+  margin: 0 10px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* COPY */
+.copy {
+  text-align: center;
+  margin-top: 10px;
+  color: #aaa;
+}
+</style>
+
+
+</body>
+</html>

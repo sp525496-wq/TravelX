@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TravelX Final</title>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+
+
+
+/* Navbar */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 40px;
+    background:rgba(255,255,255,0.1);
+   background-color: #00c9a7;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+/* Logo */
+.logo{
+    font-size:24px;
+    font-weight:bold;
+    color:#00f2c3;
+}
+
+/* Menu */
+.nav-links{
+    display:flex;
+    list-style:none;
+    gap:30px;
+}
+
+.nav-links li a{
+    text-decoration:none;
+    color:white;
+    font-size:16px;
+    position:relative;
+    transition:0.3s;
+}
+
+/* Hover underline animation */
+.nav-links li a::after{
+    content:"";
+    position:absolute;
+    width:0%;
+    height:2px;
+    background:#00f2c3;
+    left:0;
+    bottom:-5px;
+    transition:0.3s;
+}
+
+.nav-links li a:hover::after{
+    width:100%;
+}
+
+.nav-links li a:hover{
+    color:#00f2c3;
+}
+
+/* Button */
+.btn{
+    background:#00f2c3;
+    color:#000;
+    padding:8px 18px;
+    border-radius:20px;
+    text-decoration:none;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#00c9a7;
+    transform:scale(1.05);
+}
+
+/* Mobile menu icon */
+.menu-toggle{
+    display:none;
+    font-size:24px;
+    color:white;
+    cursor:pointer;
+}
+
+/* Responsive */
+@media(max-width:768px){
+    .nav-links{
+        position:absolute;
+        top:70px;
+        right:0;
+        background:#111;
+        width:100%;
+        flex-direction:column;
+        align-items:center;
+        display:none;
+        padding:20px 0;
+    }
+
+    .nav-links.active{
+        display:flex;
+    }
+
+    .menu-toggle{
+        display:block;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">TravelX</div>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="destination.html">Destinations</a></li>
+        <li><a href="package.html">Packages</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="#" class="btn">Book</a></li>
+    </ul>
+
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+</nav>
+
+<script>
+function toggleMenu(){
+    document.getElementById("navLinks").classList.toggle("active");
+}
+</script>
+
+
+<style>
+
+
+/* VIDEO */
+.hero{
+position:relative;height:50vh;overflow:hidden;
+}
+.hero video{
+position:absolute;width:100%;height:100%;
+object-fit:cover;opacity:0;transition:1s;
+}
+.hero video.active{opacity:1}
+.hero::after{
+content:'';position:absolute;width:100%;height:100%;
+background:rgba(0,0,0,0.5);
+}
+
+/* TEXT */
+.content{
+position:absolute;top:50%;left:50%;
+transform:translate(-50%,-50%);
+color:white;text-align:center;z-index:2;
+}
+
+/* DESTINATION */
+.destinations{
+padding:0, 80px 20px;background:#f5f7fa;text-align:center;
+}
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+.card{
+position:relative;border-radius:20px;overflow:hidden;cursor:pointer;
+}
+.card img{
+width:100%;height:200px;object-fit:cover;transition:.5s;
+}
+.card:hover img{transform:scale(1.1)}
+.card::after{
+content:'';position:absolute;width:100%;height:100%;
+background:linear-gradient(transparent,black);
+}
+.card h3{
+position:absolute;bottom:10px;left:10px;color:white;
+}
+
+/* POPUP */
+.popup{
+display:none;position:fixed;
+top:0;left:0;width:100%;height:100%;
+background:rgba(0,0,0,0.7);
+}
+.popup-box{
+background:white;margin:5% auto;
+width:90%;max-width:500px;padding:20px;
+border-radius:15px;text-align:center;
+}
+
+/* BOOKING */
+.booking{
+padding:80px;background:#0a2540;color:white;text-align:center;
+}
+.box{
+max-width:400px;margin:auto;padding:25px;
+background:rgba(255,255,255,0.1);
+border-radius:20px;
+}
+input{
+width:90%;padding:10px;margin:10px;border-radius:10px;border:none;
+}
+button{
+padding:10px 20px;border:none;border-radius:20px;
+background:linear-gradient(45deg,#00d4ff,#00ff94);
+cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+
+
+<!-- DESTINATIONS -->
+<section class="destinations">
+
+<section class="explore">
+
+<div class="overlay">
+
+<h1>Explore The World 🌍</h1>
+
+<p>
+Discover beautiful destinations, adventure trips,
+luxury travel and unforgettable experiences with TravelX.
+</p>
+
+<a href="#places" class="explore-btn">
+Start Exploring
+</a>
+
+</div>
+
+</section>
+
+<style>
+
+/* EXPLORE SECTION */
+
+.explore{
+height:90vh;
+
+background:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e')
+center/cover no-repeat;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+position:relative;
+}
+
+/* DARK OVERLAY */
+
+.overlay{
+background:rgba(0,0,0,0.5);
+
+width:100%;
+height:100%;
+
+display:flex;
+flex-direction:column;
+
+justify-content:center;
+align-items:center;
+
+text-align:center;
+color:white;
+
+padding:20px;
+}
+
+/* HEADING */
+
+.overlay h1{
+font-size:65px;
+margin-bottom:20px;
+
+text-shadow:0 5px 15px rgba(0,0,0,0.5);
+}
+
+/* PARAGRAPH */
+
+.overlay p{
+font-size:22px;
+max-width:800px;
+line-height:1.6;
+
+margin-bottom:30px;
+}
+
+/* BUTTON */
+
+.explore-btn{
+
+padding:14px 35px;
+
+background:linear-gradient(45deg,#00d4ff,#00ff94);
+
+color:black;
+
+text-decoration:none;
+
+font-size:18px;
+font-weight:bold;
+
+border-radius:30px;
+
+transition:0.4s;
+}
+
+.explore-btn:hover{
+
+transform:scale(1.1);
+
+background:linear-gradient(45deg,#00ff94,#00d4ff);
+
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.overlay h1{
+font-size:40px;
+}
+
+.overlay p{
+font-size:16px;
+}
+
+}
+
+</style>
+
+<h2>Top Destinations 🌍</h2>
+
+<div class="grid">
+
+<div class="card" onclick="openDetail('Taj Mahal')">
+<img src="https://images.unsplash.com/photo-1564507592333-c60657eea523"><h3>Taj Mahal</h3></div>
+
+<div class="card" onclick="openDetail('Paris')">
+<img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34"><h3>Paris</h3></div>
+
+<div class="card" onclick="openDetail('Goa')">
+<img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2"><h3>Goa</h3></div>
+
+<div class="card" onclick="openDetail('Dubai')">
+<img src="https://images.unsplash.com/photo-1508057198894-247b23fe5ade"><h3>Dubai</h3></div>
+
+<div class="card" onclick="openDetail('Manali')">
+<img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470"><h3>Manali</h3></div>
+
+<div class="card" onclick="openDetail('Kerala')">
+<img src="https://images.unsplash.com/photo-1593693411515-c20261bcad6e"><h3>Kerala</h3></div>
+
+<div class="card" onclick="openDetail('China')">
+<img src="https://images.unsplash.com/photo-1508804185872-d7badad00f7d"><h3>China</h3></div>
+
+<div class="card" onclick="openDetail('New York')">
+<img src="https://images.unsplash.com/photo-1490578474895-699cd4e2cf59"><h3>New York</h3></div>
+
+<div class="card" onclick="openDetail('Maldives')">
+<img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e"><h3>Maldives</h3></div>
+
+<div class="card" onclick="openDetail('London')">
+<img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c"><h3>London</h3></div>
+
+</div>
+</section>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+<div class="popup-box">
+<h2 id="title"></h2>
+<p id="desc">Beautiful place 🌍</p>
+
+<iframe id="map" width="100%" height="150"></iframe>
+
+<button onclick="closePopup()">Close</button>
+</div>
+</div>
+
+<!-- BOOKING -->
+<section id="book" class="booking">
+<h2>Book Your Trip 💳</h2>
+
+<form class="box" onsubmit="saveBooking(event)">
+<input id="name" placeholder="Name">
+<input id="dest" placeholder="Destination">
+<input type="date" id="date">
+<button>Book Now</button>
+</form>
+</section>
+
+<script>
+// VIDEO
+let vids=document.querySelectorAll("video");
+let i=0;
+setInterval(()=>{
+vids.forEach(v=>v.classList.remove("active"));
+i=(i+1)%vids.length;
+vids[i].classList.add("active");
+},4000);
+
+// POPUP
+function openDetail(p){
+popup.style.display="block";
+title.innerText=p;
+map.src="https://maps.google.com/maps?q="+p+"&output=embed";
+}
+function closePopup(){
+popup.style.display="none";
+}
+
+// BOOKING
+function saveBooking(e){
+e.preventDefault();
+let name=document.getElementById("name").value;
+let dest=document.getElementById("dest").value;
+let date=document.getElementById("date").value;
+
+let data=JSON.parse(localStorage.getItem("bookings"))||[];
+data.push({name,dest,date});
+localStorage.setItem("bookings",JSON.stringify(data));
+
+alert("Booking Saved ✅");
+}
+</script>
+
+</body>
+</html>

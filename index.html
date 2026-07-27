@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premium Travel Navbar</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Navbar */
+.navbar {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  left: 0;
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  backdrop-filter: blur(10px);
+  background: rgba(10, 37, 64, 0.7);
+  transition: 0.4s;
+  z-index: 1000;
+}
+
+/* Shadow on scroll */
+.navbar.scrolled {
+  background: rgba(10, 37, 64, 0.95);
+  box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+
+/* Logo */
+.logo {
+  color: #fff;
+  font-size: 26px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  background: linear-gradient(45deg, #00d4ff, #00ff94);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Nav Links */
+.nav-links {
+  display: flex;
+  list-style: none;
+}
+
+.nav-links li {
+  margin: 0 20px;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-size: 18px;
+  position: relative;
+  transition: 0.3s;
+}
+
+/* Animated underline */
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  left: 0;
+  bottom: -6px;
+  background: linear-gradient(45deg, #00d4ff, #00ff94);
+  transition: 0.4s ease;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.nav-links a:hover {
+  color: #00ffcc;
+}
+
+/* Button */
+.btn {
+  padding: 8px 18px;
+  border-radius: 20px;
+  background: linear-gradient(45deg, #00d4ff, #00ff94);
+  color: #000;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  transform: scale(1.1);
+}
+
+/* Hamburger */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  height: 3px;
+  width: 25px;
+  background: white;
+  margin: 4px;
+  transition: 0.4s;
+}
+
+/* Toggle Animation */
+.menu-toggle.active span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+.menu-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+.menu-toggle.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .nav-links {
+    position: absolute;
+    right: 0;
+    top: 70px;
+    background: rgba(10, 37, 64, 0.95);
+    flex-direction: column;
+    width: 220px;
+    text-align: center;
+    transform: translateX(100%);
+    transition: 0.4s;
+  }
+
+  .nav-links.active {
+    transform: translateX(0);
+  }
+
+  .nav-links li {
+    margin: 20px 0;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="logo">TravelX</div>
+
+  <ul class="nav-links" id="navLinks">
+     <li><a href="home.html">Home</a></li>
+        <li><a href="destination.html">Destinations</a></li>
+        <li><a href="package.html">Packages</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="#" class="btn">Book</a></li>
+  </ul>
+
+  <div class="menu-toggle" id="menuToggle" onclick="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</nav>
+
+<script>
+// Toggle Menu
+function toggleMenu() {
+  document.getElementById("navLinks").classList.toggle("active");
+  document.getElementById("menuToggle").classList.toggle("active");
+}
+
+// Scroll Effect
+window.addEventListener("scroll", function() {
+  document.getElementById("navbar").classList.toggle("scrolled", window.scrollY > 50);
+});
+</script>
+<section class="hero">
+
+  <!-- Slide 1 -->
+  <div class="slide active">
+    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e">
+    <div class="content">
+      <h1>Explore The World 🌍</h1>
+      <p>Discover amazing places with us</p>
+      <a href="#" class="btn">Start Journey</a>
+    </div>
+  </div>
+
+  <!-- Slide 2 -->
+  <div class="slide">
+    <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470">
+    <div class="content">
+      <h1>Adventure Awaits 🏔️</h1>
+      <p>Experience nature like never before</p>
+      <a href="#" class="btn">Book Now</a>
+    </div>
+  </div>
+
+  <!-- Slide 3 -->
+  <div class="slide">
+    <img src="https://images.unsplash.com/photo-1493558103817-58b2924bce98">
+    <div class="content">
+      <h1>Luxury Travel ✈️</h1>
+      <p>Enjoy comfort and premium services</p>
+      <a href="#" class="btn">Explore</a>
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <div class="prev" onclick="moveSlide(-1)">❮</div>
+  <div class="next" onclick="moveSlide(1)">❯</div>
+
+</section>
+
+<style>
+.hero {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Slides */
+.slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: 1s ease;
+}
+
+.slide.active {
+  opacity: 1;
+}
+
+/* Image */
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1);
+  transition: 5s;
+}
+
+.slide.active img {
+  transform: scale(1.1);
+}
+
+/* Overlay */
+.slide::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+}
+
+/* Content */
+.content {
+  position: absolute;
+  top: 50%;
+  left: 10%;
+  transform: translateY(-50%);
+  color: white;
+  max-width: 500px;
+  animation: slideUp 1.5s ease;
+}
+
+.content h1 {
+  font-size: 50px;
+  margin-bottom: 15px;
+}
+
+.content p {
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+/* Button */
+.btn {
+  padding: 12px 25px;
+  background: linear-gradient(45deg, #00d4ff, #00ff94);
+  color: black;
+  text-decoration: none;
+  border-radius: 25px;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  transform: scale(1.1);
+}
+
+/* Animation */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-50%);
+  }
+}
+
+/* Controls */
+.prev, .next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 30px;
+  color: white;
+  padding: 10px;
+  cursor: pointer;
+  background: rgba(0,0,0,0.5);
+  border-radius: 50%;
+}
+
+.prev { left: 20px; }
+.next { right: 20px; }
+
+/* Responsive */
+@media(max-width:768px) {
+  .content h1 { font-size: 30px; }
+  .content p { font-size: 16px; }
+}
+</style>
+
+<script>
+let index = 0;
+let slides = document.querySelectorAll(".slide");
+
+// Auto Slide
+function showSlide() {
+  slides.forEach((slide, i) => {
+    slide.classList.remove("active");
+  });
+  index++;
+  if (index > slides.length) index = 1;
+  slides[index - 1].classList.add("active");
+}
+setInterval(showSlide, 4000);
+
+// Manual
+function moveSlide(n) {
+  index += n - 1;
+  if (index < 0) index = slides.length - 1;
+  if (index >= slides.length) index = 0;
+
+  slides.forEach(s => s.classList.remove("active"));
+  slides[index].classList.add("active");
+}
+</script>
+4</body>
+</html>
